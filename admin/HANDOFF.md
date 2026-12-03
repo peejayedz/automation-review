@@ -2,6 +2,9 @@
 
 The repo README covers the client pages, the Apps Script and the Sheet. This file covers the team's admin page in `admin/`.
 
+## Template checklist in plain words (Builder v1.41.0 / v1.41.1, queue item 17): LIVE 4 Dec 2026 (`0561f77`)
+- `templates/leadpro-standard/template.json` checklist: 9 items as `{ group, title, detail, open, ref?, label?, needsClient?, legacy }` (legacy = the old sentence, so packages made earlier keep their ticks). The template version stays 1.0.0 (tests pin it). The Builder's Review → 6 · Publish reads these items; nothing on the client pages changes.
+
 ## v1.19.0 NEW marker + Reports settings in the name menu (shared shell 2.12.0; queue item 14): pushed 25 Nov 2026 (`9d560e3`)
 - Reviews rows: `codeNew` (shell `newInfo` by reviewCode / record id) → NEW pill + "Added …", pinned first (only clients added after 2026-11-25T10:22Z, for 7 days). The name menu has Reports settings ("N of 5 connected", opens the Builder's #reports/settings). The list load sits mid-screen. `admin/tests/e2e.mjs` answers /api/reports/catalog?connected=1.
 
