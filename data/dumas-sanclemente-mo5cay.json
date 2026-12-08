@@ -137,7 +137,7 @@
   {
    "id": "ghl-build-out-web-lead-phone-lead",
    "name": "GHL Build Out: Web Lead + Phone Lead",
-   "version": "1.0",
+   "version": "1.1",
    "sent": "Nov 19, 2026",
    "source": "custom",
    "ghlName": "GHL Build Out: Web Lead + Phone Lead",
@@ -180,7 +180,7 @@
      "title": "Email 1",
      "email": {
       "subject": "Confirmed: We've received your submission!",
-      "body": "Hi [First name],\n\nThank you for reaching out to Dumas & Sanclemente and sharing the details of your incident.\n\nOur dedicated team is now reviewing the information you provided.\n\nIn the coming days, a member of our team will reach out to you to gather more details about your situation.\n\nPlease be on the lookout for a call from our office. The details to watch for are Dumas & Sanclemente office at [Office phone].\n\nIf you see this number, it will be our team getting in touch to discuss your case further.\n\nWe understand the importance of your case and are committed to exploring how we can be of assistance.\n\nThank you for choosing Dumas & Sanclemente.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\nDumas & Sanclemente"
+      "body": "Hi [First name],\n\nThank you for reaching out to [custom_values.law_firm_name] and sharing the details of your incident.\n\nOur dedicated team is now reviewing the information you provided.\n\nIn the coming days, a member of our team will reach out to you to gather more details about your situation.\n\nPlease be on the lookout for a call from our office. The details to watch for are Dumas & Sanclemente office at [Office phone].\n\nIf you see this number, it will be our team getting in touch to discuss your case further.\n\nWe understand the importance of your case and are committed to exploring how we can be of assistance.\n\nThank you for choosing Dumas & Sanclemente.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\n[custom_values.law_firm_name]"
      }
     },
     {
@@ -205,8 +205,8 @@
      "who": "patient",
      "title": "Email 3",
      "email": {
-      "subject": "Why Choose Dumas & Sanclemente?",
-      "body": "Hi [First name],\n\nIn challenging times like these, making the right choice for legal representation is pivotal.\n\nWe understand the gravity of your situation, and we want to share why choosing Dumas & Sanclemente is a decision centered around your needs.\n\nFirst and foremost, we acknowledge the urgency in resolving your case.\n\nOur approach is designed to get you the compensation you deserve as quickly as possible.\n\nOur commitment to efficiency is evident in our [XX] rating on [Firm website], highlighting our dedication to achieving prompt and successful resolutions.\n\nBut beyond our ratings lies what truly sets us apart – our sincere compassion.\n\nWe extend our heartfelt apologies for the unfortunate events you or your loved one has experienced.\n\nOur team is not only incredibly experienced but also deeply understands the complications that Personal Injury can bring upon a family.\n\nChoosing Dumas & Sanclemente means choosing a partner who prioritizes your peace of mind, values your time, and is dedicated to securing the best outcome for you.\n\nNo case is too difficult or complex for us.\n\nWith decades of experience dedicated to practicing law, your case benefits from the wealth of knowledge and insight we've gained over [X]+ years.\n\nPlus, with our “No Fee Unless You Win” promise, you can rest assured that your financial well-being is a top priority.\n\nIf you have any questions or concerns, please feel free to reach out. We are here to provide the support and guidance you need during this challenging time.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\nDumas & Sanclemente"
+      "subject": "Why Choose [custom_values.law_firm_name]?",
+      "body": "Hi [First name],\n\nIn challenging times like these, making the right choice for legal representation is pivotal.\n\nWe understand the gravity of your situation, and we want to share why choosing [custom_values.law_firm_name] is a decision centered around your needs.\n\nFirst and foremost, we acknowledge the urgency in resolving your case.\n\nOur approach is designed to get you the compensation you deserve as quickly as possible.\n\nOur commitment to efficiency is evident in our [XX] rating on [Firm website], highlighting our dedication to achieving prompt and successful resolutions.\n\nBut beyond our ratings lies what truly sets us apart – our sincere compassion.\n\nWe extend our heartfelt apologies for the unfortunate events you or your loved one has experienced.\n\nOur team is not only incredibly experienced but also deeply understands the complications that Personal Injury can bring upon a family.\n\nChoosing [custom_values.law_firm_name] means choosing a partner who prioritizes your peace of mind, values your time, and is dedicated to securing the best outcome for you.\n\nNo case is too difficult or complex for us.\n\nWith decades of experience dedicated to practicing law, your case benefits from the wealth of knowledge and insight we've gained over [X]+ years.\n\nPlus, with our “No Fee Unless You Win” promise, you can rest assured that your financial well-being is a top priority.\n\nIf you have any questions or concerns, please feel free to reach out. We are here to provide the support and guidance you need during this challenging time.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\n[custom_values.law_firm_name]"
      }
     },
     {
