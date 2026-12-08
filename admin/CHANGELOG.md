@@ -2,6 +2,9 @@
 
 The team's admin page (`admin/` only). The client pages (index.html, plan.html, messages.html, plans/, data/) have no changelog of their own; changes to them are listed here tagged **[client]** (first time: v1.6.0).
 
+## Review admin v1.20.1 — 9 Dec 2026: pale client logos (Builder v1.43.0, queue item 19, Fix A)
+- **[client]** plan.html + messages.html: a client logo can carry a darker version for light pages. `brand.logo` = `{ src (original), w, h, pale?, light? (darker copy), onLight?: "darker" | "original" | "tile" }`. Light theme shows the light-page choice (the darker copy, the original, or the original on a dark `#1b2230` box); dark theme shows the original, with no white box when the logo is pale (it already reads on dark). A logo without these fields renders exactly as before (one `<img>`, white box in dark mode): `admin/tests/logo-pages.mjs` 48/48 (no-logo packages pixel-identical to the committed pages). Published pages change only when a review is re-published.
+
 ## Review admin v1.20.0 — 26 Nov 2026: Submissions list on Link B (MKM Luxury)
 - **[client]** messages.html: a messages file with `"showSubmissions": true` shows a **Submissions** section under the questions: every change request (new wording, note, status, LFMP reply), answer (older answers marked "Replaced by a newer answer") and current Looks good, newest first, with All / Changes / Answers / Looks good filters; a title jumps to its message. Current round (version) only. Pages without the flag are unchanged. On for `mkm-luxury-esafzi`.
 

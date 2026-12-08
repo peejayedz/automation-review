@@ -48,6 +48,14 @@ p{margin:0;max-width:65ch}
 .client-img{display:block;height:34px;width:auto;max-width:220px;object-fit:contain}   /* the client logo (brand.logo), in the name's place */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .client-img{background:#ffffff;padding:6px 10px;border-radius:8px;box-sizing:content-box}}
 :root[data-theme="dark"] .client-img{background:#ffffff;padding:6px 10px;border-radius:8px;box-sizing:content-box}
+/* v1.21.0 (Builder v1.43.0, queue item 19): light / dark versions of a pale client logo; tile = the original on a dark box (light pages) */
+.client-pair{display:block}
+.client-pair .cl-dk{display:none}
+.client-pair.tile .cl-lt{background:#1b2230;padding:6px 10px;border-radius:8px;box-sizing:content-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .client-pair .cl-lt{display:none}:root:not([data-theme="light"]) .client-pair .cl-dk{display:block}:root:not([data-theme="light"]) .client-pair.pale .cl-dk{background:none;padding:0}}
+:root[data-theme="dark"] .client-pair .cl-lt{display:none}
+:root[data-theme="dark"] .client-pair .cl-dk{display:block}
+:root[data-theme="dark"] .client-pair.pale .cl-dk{background:none;padding:0}
 .firm-word{font:600 19px/1.2 var(--display);color:var(--fg)}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .lead{font-size:17px;color:var(--muted);max-width:64ch}
@@ -192,6 +200,17 @@ $("#theme-btn").addEventListener("click", () => {
 const AGENCIES = { LFMP: "Law Firm Marketing Pros", WPP: "Web Promotion Partners" };
 // Agency logo: LFMP (default) or WPP, from the messages file's "agency" (or a removed package's marker, which keeps
 // only the agency and its logo). Returns [code, name].
+// v1.21.0 (Builder v1.43.0, queue item 19, Fix A): a pale logo (made for a dark header) carries a darker version for light
+// pages. brand.logo = { src (original), w, h, pale?, light? (darker), onLight?: "darker" | "original" | "tile" }. Light theme
+// shows the light-page choice, dark theme the original (no white box when it's pale). A logo without these fields: one <img>, as before.
+function clientImg(logo, name){
+  const dim = +logo.w && +logo.h ? ' width="' + Math.round(+logo.w) + '" height="' + Math.round(+logo.h) + '"' : '';
+  const one = (src, cls) => '<img class="client-img' + cls + '" src="' + src + '" alt="' + esc(name || "") + '"' + dim + '>';
+  const on = logo.onLight;
+  if (!logo.pale && (!on || on === "original")) return one(logo.src, "");
+  const lt = on === "darker" && /^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(logo.light || "") ? logo.light : logo.src;
+  return '<span class="client-pair' + (logo.pale ? " pale" : "") + (on === "tile" ? " tile" : "") + '">' + one(lt, " cl-lt") + one(logo.src, " cl-dk") + '</span>';
+}
 function applyAgency(src){
   const agency = AGENCIES[String(src.agency || "LFMP").toUpperCase()] ? String(src.agency || "LFMP").toUpperCase() : "LFMP";
   const agencyName = AGENCIES[agency];
@@ -234,7 +253,7 @@ function applyAgency(src){
   if (logo || b.logoMask || b.name){
     const slot = $("#client-brand");
     slot.innerHTML = logo
-      ? '<img class="client-img" src="' + logo.src + '" alt="' + esc(b.name || "") + '"' + (+logo.w && +logo.h ? ' width="' + Math.round(+logo.w) + '" height="' + Math.round(+logo.h) + '"' : '') + '>'
+      ? clientImg(logo, b.name)
       : b.logoMask
       ? '<span class="client-logo" role="img" aria-label="' + esc(b.name || "") + '" style="width:' + (+b.logoWidth || 145) + 'px;height:' + (+b.logoHeight || 46) + 'px;-webkit-mask-image:url(' + b.logoMask + ');mask-image:url(' + b.logoMask + ')"></span>'
       : '<span class="firm-word">' + esc(b.name) + '</span>';
