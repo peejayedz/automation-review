@@ -2,6 +2,18 @@
   "_about": "What's new cards for the Review admin (newest first), same format as the Builder's page/whats-new.json. Plain words only: no file names, commits, secrets or workflow names. CHANGELOG.md is the developer history.",
   "versions": [
     {
+      "version": "1.21.0",
+      "date": "Dec 15",
+      "title": "Offboarded clients",
+      "line": "A client PJ offboards in the Builder moves to its own Offboarded filter at the end of the list.",
+      "items": [
+        {
+          "type": "new",
+          "text": "Offboarded clients show only under \"Offboarded · N\" (the last filter). They don't count in All, Needs you, Waiting, Not sent, Done or the greeting. Their answers and Submissions are kept."
+        }
+      ]
+    },
+    {
       "version": "1.19.0",
       "date": "Nov 25",
       "title": "New clients stand out",

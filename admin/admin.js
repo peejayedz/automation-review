@@ -11,7 +11,7 @@ import { newInfo, newFirst } from './lfmp-session.js';   // v1.19.0 (queue item 
 import { startSession, api, ghFetch, signOut, paintMe, mountShell, pageHeadHtml, brandFor, brandSub, brandWord, brandCounts, getBrandFilter, setBrandFilter, wireListFilter, rowHtml as lvRow, statusHtml as lvStatus, SEARCH_ICON, loadingHtml, loadErrorHtml, fadeIn, panelOpen, panelClose, LOAD_LIMIT_MS, LOAD_SLOW_TEXT, loadBuilderRecords, displayName, showNewsCard, hideNewsCard, newsLine, busyButton, noteCount, startJob, confirmAction } from './lfmp-session.js';
 import * as L from './review-logic.mjs?v=1.14.0';   // versioned: admin.js needs this release's rules (greet-count.mjs: the same)
 import * as GC from './greet-count.mjs?v=1.12.2';   // v1.12.1: the load + the "Needs you" count (list + greeting)
-export const VERSION = '1.19.0';
+export const VERSION = '1.21.0';
 
 const CFG = window.REVIEW_CONFIG || {};
 const SAVE_URL = String(CFG.saveUrl || '').trim();
@@ -129,7 +129,8 @@ const packageUrl = c => { const r = recOf(c); return r ? `${BUILDER_PATH}?client
 const autoName = (c, a) => { const x = D.files[c]?.automations?.find(y => y.id === a); return x ? x.name : a === 'setup-questions' ? 'Setup questions' : (a || ''); };
 const isTest = c => GC.isTest(D, c);
 const clientsAll = () => GC.clientsAll(D);
-const visibleClients = () => GC.visibleClients(D, F.tests);
+const visibleClients = () => GC.visibleClients(D, F.tests);   // v1.21.0: never an offboarded client (GC)
+const offClients = () => GC.offboardedClients(D);
 // v1.15.0: LFMP / WPP = the Builder record's brand (shared shell brandFor: review code, or the record matched by name); none = LFMP
 const codeBrand = c => brandFor(D.recs, { reviewCode: c, id: recOf(c)?.id });
 // v1.19.0 (queue item 14): NEW for a client whose Builder record was made / added less than 7 days ago (the shell's lookup)
@@ -138,7 +139,8 @@ const codeNew = c => newInfo(D.recs, { reviewCode: c, id: recOf(c)?.id }, lvNow(
 const inBrand = (codes, b = F.brand) => (b === 'LFMP' || b === 'WPP' ? codes.filter(c => codeBrand(c) === b) : codes);
 const homeSegs = (b = F.brand) => {
   const st = inBrand(visibleClients(), b).map(c => sumOf(c).state), n = f => st.filter(x => L.inHome(f, x)).length, need = n('need');
-  return [{ key: 'all', label: 'All', n: st.length }, { key: 'need', label: `Needs you · ${need}`, red: need > 0, n: need, needs: true }, { key: 'wait', label: 'Waiting', n: n('wait') }, { key: 'unsent', label: 'Not sent', n: n('unsent') }, { key: 'done', label: 'Done', n: n('done') }];
+  return [{ key: 'all', label: 'All', n: st.length }, { key: 'need', label: `Needs you · ${need}`, red: need > 0, n: need, needs: true }, { key: 'wait', label: 'Waiting', n: n('wait') }, { key: 'unsent', label: 'Not sent', n: n('unsent') }, { key: 'done', label: 'Done', n: n('done') },
+    ...((k => (k || F.home === 'offboarded' ? [{ key: 'offboarded', label: `Offboarded · ${k}`, phone: 'Offboarded', n: k }] : []))(inBrand(offClients(), b).length))];   // v1.21.0: the last filter
 };
 // Link B's wording state for a client: current version per automation + the wording edits it shows (review-logic.mjs).
 const lbOf = c => GC.lbOf(D, c);
@@ -276,9 +278,9 @@ function thirdCell(x) {
   return `<span class="lv-mt">${esc(linksText(x.c))}</span>`;
 }
 function drawHome() {
-  const cs = inBrand(visibleClients()).map(c => ({ c, s: sumOf(c), name: nameOf(c) }));   // v1.15.0: the brand filter first
+  const off = F.home === 'offboarded', cs = inBrand(off ? offClients() : visibleClients()).map(c => ({ c, s: sumOf(c), name: nameOf(c) }));   // v1.15.0: the brand filter first; v1.21.0: Offboarded
   const q = F.q.trim().toLowerCase();
-  const list = newFirst(L.homeList(cs, F.home, q), x => codeNew(x.c));   // v1.10.0: A–Z by the shown name in every filter and search (status still on each row); v1.19.0: new clients first
+  const list = newFirst(L.homeList(cs, off ? 'all' : F.home, q), x => codeNew(x.c));   // v1.10.0: A–Z by the shown name in every filter and search (status still on each row); v1.19.0: new clients first
   const keepFocus = document.activeElement?.id === 'homeQ';
   const empty = F.brand !== 'all' && !q && !list.length ? `No clients here in this view. <button class="linkbtn" type="button" data-brand-all>Show all</button>` : q ? 'No client matches that search.' : F.home === 'need' ? 'Nothing needs you right now.' : F.home === 'wait' ? 'Nothing is waiting for a client.' : F.home === 'unsent' ? 'Every client has a client link.' : F.home === 'done' ? 'No client is done yet.' : 'No review clients yet.';
   $('screen').innerHTML = `${headHtml('home')}
@@ -292,7 +294,7 @@ function drawHome() {
   if (keepFocus) { const i = $('homeQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   wireListFilter($('screen'), { getBrand: () => F.brand, getStatus: () => F.home || 'all', noun: 'client',
     brands: () => brandCounts(visibleClients().map(c => ({ brand: codeBrand(c) }))), segsFor: b => homeSegs(b),
-    countFor: (b, s) => inBrand(visibleClients(), b).filter(c => L.inHome(s, sumOf(c).state)).length,
+    countFor: (b, s) => (s === 'offboarded' ? inBrand(offClients(), b).length : inBrand(visibleClients(), b).filter(c => L.inHome(s, sumOf(c).state)).length),
     onChange: ({ brand, status }) => { F.brand = brand; F.home = status; drawHome(); } });
 }
 

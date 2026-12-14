@@ -80,7 +80,10 @@ export async function readData(io, { messages = false, current = () => true } = 
 export const nameOf = (D, c) => displayName(D.sent[c]?.name || D.renames[c] || D.files[c]?.client?.name || D.names[c] || L.prettyClient(c));
 export const isTest = (D, c) => L.isTestClient(c, nameOf(D, c));
 export const clientsAll = D => [...new Set([...D.codes, ...D.rows.map(r => r.client)])].filter(Boolean);
-export const visibleClients = (D, showTests) => clientsAll(D).filter(c => showTests || !isTest(D, c));
+// v1.21.0 (Builder 1.46.0, queue item 22): a client whose Builder record is offboarded shows only under "Offboarded · N"
+export const isOffboarded = (D, c) => !!(D.recs || []).find(r => r.reviewCode === c)?.offboarded;
+export const offboardedClients = D => clientsAll(D).filter(c => isOffboarded(D, c));
+export const visibleClients = (D, showTests) => clientsAll(D).filter(c => (showTests || !isTest(D, c)) && !isOffboarded(D, c));
 // Link A = plans/<code>.html or plan.html?c=; Link B = messages.html?c= (admin.js builds the addresses).
 export const hasLinkA = (D, c) => D.plansPage.has(c) || D.plan.has(c);
 export const hasLinkB = (D, c) => D.messages.has(c);

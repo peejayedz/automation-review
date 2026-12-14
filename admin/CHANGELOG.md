@@ -2,6 +2,10 @@
 
 The team's admin page (`admin/` only). The client pages (index.html, plan.html, messages.html, plans/, data/) have no changelog of their own; changes to them are listed here tagged **[client]** (first time: v1.6.0).
 
+## Review admin v1.21.0 — 15 Dec 2026: Offboarded filter (Builder v1.46.0, queue item 22)
+- **[internal]** A client whose Builder record is offboarded (`status: "offboarded"`) shows only under a new last filter **Offboarded · N** on the home list. It's left out of All / Needs you / Waiting / Not sent / Done, their counts and the greeting (`greet-count.mjs` `isOffboarded`, `offboardedClients`, `visibleClients`). The filter only appears when there is one. Shared shell v2.13.0: `loadBuilderRecords` also returns `offboarded` (byte-identical in all three tools).
+- **[internal]** The client pages don't change here. Offboarding closes Link A / B with the same "This review isn't available" marker the Builder's Remove writes (`review-remove.yml` keep mode); Reopen = Publish again.
+
 ## Template leadpro-standard (version unchanged 1.0.0) — 9 Dec 2026: go-live checklist `find` words (Builder v1.44.0, queue item 20)
 - **[internal]** `templates/leadpro-standard/template.json`: "Add the real Zoom link" gets `"find": ["zoom.us/j/xyz"]`, "Fill in the email blanks" gets `"find": ["[XX]", "[X]+", "[Insert Case Study"]`. The Builder's go-live checklist uses them to name the GHL steps to click. The client pages don't read the checklist; the template version stays, so no package is asked to resync.
 

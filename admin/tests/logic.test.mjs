@@ -212,5 +212,16 @@ t('v1.10.0 What\'s new: a card only for minor releases; a patch never pops its o
   if (!news.versions.find(v => v.version === L.cardVersion(VERSION))?.title) throw new Error(`whats-new.json has no card for ${L.cardVersion(VERSION)}`);
 });
 
+// v1.21.0 (Builder 1.46.0, queue item 22): an offboarded client is only under "Offboarded"
+{
+  const GC = await import('../greet-count.mjs');
+  const D = { codes: ['acme-x1', 'gone-x2', 'zz-test-x3'], rows: [], recs: [{ reviewCode: 'gone-x2', offboarded: true }, { reviewCode: 'acme-x1', offboarded: false }], sent: {}, renames: {}, files: {}, names: {} };
+  t('offboarded client: out of the visible list, only in offboardedClients', () => {
+    const v = GC.visibleClients(D, true);
+    if (v.includes('gone-x2') || !v.includes('acme-x1')) throw new Error(`visible: ${v}`);
+    if (GC.offboardedClients(D).join() !== 'gone-x2') throw new Error(`offboarded: ${GC.offboardedClients(D)}`);
+    if (!GC.isOffboarded(D, 'gone-x2') || GC.isOffboarded(D, 'acme-x1') || GC.isOffboarded({ ...D, recs: undefined }, 'gone-x2')) throw new Error('isOffboarded');
+  });
+}
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exitCode = fail ? 1 : 0;
