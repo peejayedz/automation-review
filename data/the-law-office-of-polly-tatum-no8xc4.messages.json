@@ -68,7 +68,7 @@
      "id": "consultation.s4",
      "kind": "Email",
      "when": "24 hours before",
-     "subject": "Your Meeting is in 24 Hours!",
+     "subject": "Your Meeting Is in 24 Hours!",
      "text": "Hi [First name],\n\nJust a friendly reminder that our appointment is in 24 hours.\n\nIf you need to reach us before then, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum\nlawofficeofpollytatum.com"
     },
     {
@@ -89,7 +89,7 @@
      "kind": "Email",
      "when": "5 minutes before",
      "subject": "Your appointment is starting!",
-     "text": "Hi [First name],\n\nOur appointment is about to start. If you have trouble connecting, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum"
+     "text": "Hi [First name],\n\nOur appointment is about to start. If you have trouble connecting, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum\nlawofficeofpollytatum.com"
     },
     {
      "id": "consultation.s8",

@@ -154,7 +154,7 @@
   {
    "id": "consultation",
    "name": "Consultation Confirmation + Reminders",
-   "version": "1.0",
+   "version": "1.1",
    "sent": "Dec 2, 2026",
    "source": "customised",
    "templateVersion": "1.0.0",
@@ -224,7 +224,7 @@
      "gap": "24 hours before",
      "title": "Email 2: Your meeting is in 24 hours",
      "email": {
-      "subject": "Your Meeting is in 24 Hours!",
+      "subject": "Your Meeting Is in 24 Hours!",
       "body": "Hi [First name],\n\nJust a friendly reminder that our appointment is in 24 hours.\n\nIf you need to reach us before then, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum\nlawofficeofpollytatum.com"
      }
     },
@@ -261,7 +261,7 @@
      "title": "Email 4: Your appointment is starting",
      "email": {
       "subject": "Your appointment is starting!",
-      "body": "Hi [First name],\n\nOur appointment is about to start. If you have trouble connecting, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum"
+      "body": "Hi [First name],\n\nOur appointment is about to start. If you have trouble connecting, call our office at 508-795-1557.\n\n- The Law Office of Polly Tatum\nlawofficeofpollytatum.com"
      }
     },
     {
