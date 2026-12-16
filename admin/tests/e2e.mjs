@@ -35,6 +35,13 @@ try { PIN['data/dumas-sanclemente-mo5cay.json'] = execFileSync('git', ['-C', AR,
 // 20 Nov: Boca Dental moved to the Links A/B package (55adbe8) after these checks were written: pinned to its classic package
 PIN['data/boca-dental-e770de.plan.json'] = null; PIN['data/boca-dental-e770de.messages.json'] = null;
 try { PIN['data/boca-dental-e770de.json'] = execFileSync('git', ['-C', AR, 'show', '55adbe8~1:data/boca-dental-e770de.json'], { encoding: 'utf8' }); } catch {}
+// 15 Dec 2026: Emery, Hedayati and others got review packages, and new clients came in. Every client's data is therefore pinned
+// to 25 Nov 2026 (f7ab4dc), when these checks were last adjusted; files that didn't exist yet count as missing.
+const THEN = new Set(execFileSync('git', ['-C', AR, 'ls-tree', '--name-only', 'f7ab4dc', 'data/'], { encoding: 'utf8' }).split('\n').filter(Boolean));
+for (const n of await readdir(join(AR, 'data'))) {
+  const f = `data/${n}`; if (f in PIN) continue;
+  PIN[f] = THEN.has(f) ? execFileSync('git', ['-C', AR, 'show', `f7ab4dc:${f}`], { encoding: 'utf8', maxBuffer: 1e8 }) : null;
+}
 const LIST = (await readdir(join(AR, 'data'))).filter(n => PIN[`data/${n}`] !== null);
 const PLANS = await readdir(join(AR, 'plans')).catch(() => []);   // hand-made plans/<code>.html (Mahdavi)
 const CODES = LIST.filter(n => /^[a-z0-9-]+\.json$/.test(n)).map(n => n.slice(0, -5));

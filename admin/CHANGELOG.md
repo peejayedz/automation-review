@@ -2,6 +2,10 @@
 
 The team's admin page (`admin/` only). The client pages (index.html, plan.html, messages.html, plans/, data/) have no changelog of their own; changes to them are listed here tagged **[client]** (first time: v1.6.0).
 
+## Shared shell + tests (version unchanged 1.21.0) — 16 Dec 2026 (Builder queue item 25)
+- **[internal]** `lfmp-session.js` / `lfmp-ui.css` (same files in the three tools): a KPI sync that a newer one replaced shows a grey "Cancelled · a newer sync replaced it" in Recent jobs after a reload, not "Didn't work".
+- Tests: `admin/tests/e2e.mjs` uses the clients' data as of 25 Nov 2026 (real clients moved to review packages since; the page was right).
+
 ## Review admin v1.21.0 — 15 Dec 2026: Offboarded filter (Builder v1.46.0, queue item 22)
 - **[internal]** A client whose Builder record is offboarded (`status: "offboarded"`) shows only under a new last filter **Offboarded · N** on the home list. It's left out of All / Needs you / Waiting / Not sent / Done, their counts and the greeting (`greet-count.mjs` `isOffboarded`, `offboardedClients`, `visibleClients`). The filter only appears when there is one. Shared shell v2.13.0: `loadBuilderRecords` also returns `offboarded` (byte-identical in all three tools).
 - **[internal]** The client pages don't change here. Offboarding closes Link A / B with the same "This review isn't available" marker the Builder's Remove writes (`review-remove.yml` keep mode); Reopen = Publish again.
