@@ -1,0 +1,278 @@
+{
+ "client": {
+  "key": "mccarthy-akers-nlxiaq",
+  "name": "McCarthy & Akers, PLC",
+  "location": "Winchester, Virginia",
+  "smsHealthcare": false
+ },
+ "lfmpContact": "PJ at Law Firm Marketing Pros",
+ "customPage": "messages.html",
+ "audience": "Lead",
+ "automations": [
+  {
+   "id": "consultation-booked-appointment-confirma",
+   "name": "Consultation Booked: Appointment Confirmation + Reminder",
+   "version": "1.0",
+   "sent": "Dec 17, 2026",
+   "source": "custom",
+   "ghlName": "Consultation Booked: Appointment Confirmation + Reminder",
+   "summary": "When an appointment is booked, they get 2 texts and 4 emails before the appointment.",
+   "glance": [
+    [
+     "Starts when",
+     "Appointment"
+    ],
+    [
+     "Lead receives",
+     "2 texts, 4 emails"
+    ],
+    [
+     "Your team receives",
+     "Nothing"
+    ],
+    [
+     "Ends",
+     "After the last message"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "day": "Day 0",
+     "type": "start",
+     "when": "Start",
+     "title": "Starts when: Appointment",
+     "body": "This automation starts when: Appointment.",
+     "note": "Still in Draft in GHL, so nothing is being sent yet. It goes live once you approve."
+    },
+    {
+     "id": "s2",
+     "day": "Day 0",
+     "when": "Right away",
+     "gap": "Right away",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 1",
+     "email": {
+      "subject": "Appointment Confirmation",
+      "body": "Hi [First name],\n\nYour appointment has been confirmed for [Appointment date] at [Appointment time] [Time zone]\n\nLet us know if you have any questions in the meantime 👍\n\nWhen it is time, please use this Zoom Meeting ID: [Zoom link]\n\n- McCarthy & Akers, PLC\n\nAdd to google calendar | Add to outlook\n\nCancel | Reschedule"
+     }
+    },
+    {
+     "id": "s3",
+     "day": "Before the appointment",
+     "when": "24 hours before",
+     "gap": "24 hours before",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 2",
+     "email": {
+      "subject": "Your Meeting is in 24 Hours!",
+      "body": "Hi [First name],\n\nJust a friendly reminder that our appointment is in 24 Hours.\n\nWhen it is time, please use this zoom Meeting ID: [Zoom link]\n\n- McCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s4",
+     "day": "Before the appointment",
+     "when": "1 hour before",
+     "gap": "1 hour before",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 3",
+     "email": {
+      "subject": "Your Meeting is in 1 hour!",
+      "body": "Hi [First name],\n\nJust a friendly reminder that your appointment is in one hour.\n\nPlease use this zoom Meeting ID: [Zoom link]\n\n- McCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s5",
+     "day": "Before the appointment",
+     "when": "At the same time",
+     "gap": "At the same time",
+     "type": "sms",
+     "who": "patient",
+     "title": "Text 1",
+     "sms": "Hi [First name], just a friendly reminder that our appointment is in one hour. - McCarthy & Akers, PLC"
+    },
+    {
+     "id": "s6",
+     "day": "Before the appointment",
+     "when": "5 minutes before",
+     "gap": "5 minutes before",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 4",
+     "email": {
+      "subject": "Your appointment is starting!",
+      "body": "Hi [First name],\n\nOur appointment is about to start. Please join here:\n\n[Zoom link]\n\n- McCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s7",
+     "day": "Before the appointment",
+     "when": "At the same time",
+     "gap": "At the same time",
+     "type": "sms",
+     "who": "patient",
+     "title": "Text 2",
+     "sms": "Hi [First name], our appointment is about to start - hop in here: [Zoom link]  - McCarthy & Akers, PLC"
+    },
+    {
+     "id": "s8",
+     "day": "Before the appointment",
+     "type": "end",
+     "when": "End",
+     "gap": "Then",
+     "title": "The automation ends",
+     "body": "Nothing more is sent from this automation."
+    }
+   ],
+   "questions": []
+  },
+  {
+   "id": "ghl-build-out-web-lead-phone-lead",
+   "name": "GHL Build Out: Web Lead + Phone Lead",
+   "version": "1.0",
+   "sent": "Dec 17, 2026",
+   "source": "custom",
+   "ghlName": "GHL Build Out: Web Lead + Phone Lead",
+   "summary": "When someone fills in a form, they get 3 emails over 2 days.",
+   "glance": [
+    [
+     "Starts when",
+     "Form Submitted or Contact Tag"
+    ],
+    [
+     "Lead receives",
+     "3 emails"
+    ],
+    [
+     "Your team receives",
+     "Nothing"
+    ],
+    [
+     "Ends",
+     "After the last message"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "day": "Day 0",
+     "type": "start",
+     "when": "Start",
+     "title": "Starts when: Form Submitted or Contact Tag",
+     "body": "This automation starts when: Form Submitted or Contact Tag.",
+     "note": "Still in Draft in GHL, so nothing is being sent yet. It goes live once you approve."
+    },
+    {
+     "id": "s2",
+     "day": "Day 0",
+     "when": "Right away",
+     "gap": "Right away",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 1",
+     "email": {
+      "subject": "Confirmed: We've received your submission!",
+      "body": "Hi [First name],\n\nThank you for reaching out to McCarthy & Akers, PLC and sharing the details of your incident.\n\nOur dedicated team is now reviewing the information you provided.\n\nIn the coming days, a member of our team will reach out to you to gather more details about your situation.\n\nPlease be on the lookout for a call from our office. The details to watch for are McCarthy & Akers, PLC office at [Office phone].\n\nIf you see this number, it will be our team getting in touch to discuss your case further.\n\nWe understand the importance of your case and are committed to exploring how we can be of assistance.\n\nThank you for choosing McCarthy & Akers, PLC.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\nMcCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s3",
+     "day": "Day 1",
+     "when": "1 day later",
+     "gap": "1 day later",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 2",
+     "email": {
+      "subject": "We're Reviewing Your Incident Form",
+      "body": "Hi [First name],\n\nWe want to assure you that your incident form has been received and our dedicated team is already hard at work reviewing the information you've shared.\n\nNavigating through the complexities of insurance and dealing with the aftermath of an incident can be incredibly frustrating and emotionally taxing.\n\nAt McCarthy & Akers, PLC, we recognize the burdens you're carrying, and we're here to lighten that load.\n\nHere's How Our Process Works:\n\nStep 1: Discovery\n\nOnce we accept your case, our dedicated team will carry out a comprehensive discovery phase.\n\nThis involves contacting relevant insurance companies, obtaining police reports, and gathering essential information.\n\nStep 2: Assessment\n\nWe dive deep into assessing the damages you've faced, whether it's mounting medical expenses, lost wages, or any other challenges resulting from the incident.\n\nStep 3: Settlement\n\nOur ultimate goal is to work towards a fair settlement with the responsible parties.\n\nOnce an agreement is reached, we guide you through the necessary steps, including signing off on the settlement and receiving the funds.\n\nTo give you peace of mind throughout this process, we'd like to share some successfully handled cases similar to yours:\n\n[Insert Case Study/Review]\n\nIf you have any questions or concerns, please feel free to reach out. We are here to provide the support and guidance you need during this challenging time.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\nMcCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s4",
+     "day": "Day 2",
+     "when": "1 day later",
+     "gap": "1 day later",
+     "type": "email",
+     "who": "patient",
+     "title": "Email 3",
+     "email": {
+      "subject": "Why Choose McCarthy & Akers, PLC?",
+      "body": "Hi [First name],\n\nIn challenging times like these, making the right choice for legal representation is pivotal.\n\nWe understand the gravity of your situation, and we want to share why choosing McCarthy & Akers, PLC is a decision centered around your needs.\n\nFirst and foremost, we acknowledge the urgency in resolving your case.\n\nOur approach is designed to get you the compensation you deserve as quickly as possible.\n\nOur commitment to efficiency is evident in our [XX] rating on [Firm website], highlighting our dedication to achieving prompt and successful resolutions.\n\nBut beyond our ratings lies what truly sets us apart – our sincere compassion.\n\nWe extend our heartfelt apologies for the unfortunate events you or your loved one has experienced.\n\nOur team is not only incredibly experienced but also deeply understands the complications that Personal Injury can bring upon a family.\n\nChoosing McCarthy & Akers, PLC means choosing a partner who prioritizes your peace of mind, values your time, and is dedicated to securing the best outcome for you.\n\nNo case is too difficult or complex for us.\n\nWith decades of experience dedicated to practicing law, your case benefits from the wealth of knowledge and insight we've gained over [X]+ years.\n\nPlus, with our “No Fee Unless You Win” promise, you can rest assured that your financial well-being is a top priority.\n\nIf you have any questions or concerns, please feel free to reach out. We are here to provide the support and guidance you need during this challenging time.\n\nKind regards,\n\n[Team member's name]\n[Team member's email]\n[Office phone]\nMcCarthy & Akers, PLC"
+     }
+    },
+    {
+     "id": "s5",
+     "day": "Day 2",
+     "type": "end",
+     "when": "End",
+     "gap": "Then",
+     "title": "The automation ends",
+     "body": "Nothing more is sent from this automation."
+    }
+   ],
+   "questions": []
+  },
+  {
+   "id": "internal-notification-sms",
+   "name": "Internal Notification: SMS",
+   "version": "1.0",
+   "sent": "Dec 17, 2026",
+   "source": "custom",
+   "ghlName": "Internal Notification: SMS",
+   "summary": "When a lead replies, your team gets an alert right away.",
+   "glance": [
+    [
+     "Starts when",
+     "Customer Replied"
+    ],
+    [
+     "Lead receives",
+     "Nothing"
+    ],
+    [
+     "Your team receives",
+     "1 alert"
+    ],
+    [
+     "Ends",
+     "After the last message"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "day": "Day 0",
+     "type": "start",
+     "when": "Start",
+     "title": "Starts when: Customer Replied",
+     "body": "This automation starts when: Customer Replied.",
+     "note": "Still in Draft in GHL, so nothing is being sent yet. It goes live once you approve."
+    },
+    {
+     "id": "s2",
+     "day": "Day 0",
+     "when": "Right away",
+     "gap": "Right away",
+     "type": "team",
+     "who": "team",
+     "title": "Your team gets an alert",
+     "body": "Everyone on your team gets this text:\n\nNew Incoming Reply / Email / Call from:\n\n[Contact name]\n[Contact email]\n[Contact phone]\n\nMessage:\n\n\" [Message] \""
+    },
+    {
+     "id": "s3",
+     "day": "Day 0",
+     "type": "end",
+     "when": "End",
+     "gap": "Then",
+     "title": "The automation ends",
+     "body": "Nothing more is sent from this automation."
+    }
+   ],
+   "questions": []
+  }
+ ]
+}
